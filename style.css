@@ -5,7 +5,8 @@
 }
 
 body {
-  background: #f7f7f7;
+  /* background: #fafafa; */
+  background-color: black;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -19,27 +20,27 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 34px;
   position: relative;
-  width: min(420px, calc(100vw - 32px));
+  width: min(610px, calc(100vw - 32px));
 }
 
 /* Left icon buttons */
 .left-icons {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
 }
 
 .left-icons button {
-  width: 36px;
-  height: 36px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: white;
   border: none;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   cursor: pointer;
-  font-size: 18px;
+  font-size: 25px;
   display: grid;
   place-items: center;
 }
@@ -58,12 +59,12 @@ input:focus-visible {
 .right-colors {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .dot {
-  width: 20px;
-  height: 20px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
@@ -84,8 +85,8 @@ input:focus-visible {
 /* Stack */
 .stack {
   position: relative;
-  width: 300px;
-  height: 220px;
+  width: 450px;
+  height: 346px;
 }
 
 .card {
@@ -93,11 +94,14 @@ input:focus-visible {
   top: 0;
   left: 0;
   width: 100%;
-  min-height: 200px;
+  min-height: 330px;
   background: white;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow:
+    0 12px 0 #dfe3e7,
+    0 24px 0 #eef0f2,
+    0 30px 34px rgba(26, 32, 38, 0.16);
   transition: all 0.3s ease;
 }
 
@@ -117,17 +121,19 @@ input:focus-visible {
 
 /* Card content */
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: cover;
-  margin-bottom: 10px;
+  margin-bottom: 28px;
 }
 
 .avatar-placeholder {
   display: grid;
   place-items: center;
-  background: #1a1a1a;
+  background:
+    radial-gradient(circle at 61% 31%, #070707 0 17%, transparent 18%),
+    linear-gradient(135deg, #ff6b00 0 49%, #a63800 50% 100%);
   color: white;
   font-size: 13px;
   font-weight: 700;
@@ -139,50 +145,63 @@ h2 {
 }
 
 .card h2 {
-  font-size: 18px;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  margin-bottom: 22px;
 }
 
 .info {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: 20px;
   color: #555;
-  margin-bottom: 6px;
+  margin-bottom: 13px;
 }
 
 .purpose {
-  color: #777;
-  font-size: 13px;
-  line-height: 1.4;
+  color: #555;
+  font-size: 20px;
+  line-height: 1.2;
+  display: flex;
+  justify-content: space-between;
 }
 
 .buttons {
-  margin-top: 15px;
+  margin-top: 25px;
+  display: flex;
+  gap: 14px;
 }
 
 button.call {
   background: black;
   color: white;
-  padding: 6px 12px;
+  padding: 9px 18px;
   border-radius: 20px;
-  font-size: 14px;
-  margin-right: 8px;
+  font-size: 20px;
+  margin-right: 0;
   border: none;
   cursor: pointer;
+}
+
+button.call::before {
+  font-family: remixicon;
+  font-size: 18px;
+  margin-right: 7px;
 }
 
 button.msg {
   background: #eee;
   color: black;
-  padding: 6px 12px;
+  padding: 9px 18px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 20px;
   border: none;
   cursor: pointer;
 }
 
 .form-container {
-  /* display: none; */
+  display: none;
   position: fixed;
   top: 50%;
   left: 50%;

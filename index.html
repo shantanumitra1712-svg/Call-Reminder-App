@@ -14,60 +14,111 @@
   <body>
     <div class="form-container">
       <h2>New Call</h2>
+
       <form>
-        <label>Image URL</label>
+        <label for="image-url">Image URL</label>
         <input
+          id="image-url"
+          name="image"
           required
           type="text"
           placeholder="https://example.com/photo.jpg"
         />
 
-        <label>Full Name</label>
-        <input required type="text" placeholder="Enter full name" />
-
-        <label>Home Town</label>
-        <input required type="text" placeholder="Enter home town" />
-
-        <label>Purpose</label>
+        <label for="full-name">Full Name</label>
         <input
+          id="full-name"
+          name="name"
+          required
+          type="text"
+          placeholder="Enter full name"
+        />
+
+        <label for="home-town">Home Town</label>
+        <input
+          id="home-town"
+          name="town"
+          required
+          type="text"
+          placeholder="Enter home town"
+        />
+
+        <label for="purpose">Purpose</label>
+        <input
+          id="purpose"
+          name="purpose"
           required
           type="text"
           placeholder="e.g., Quick appointment note"
         />
 
-        <label>Category</label>
-        <label class="tag-checkbox">
-          <input required type="radio" name="category" value="emergency" />
-          <span>Emergency</span>
-        </label>
+        <fieldset>
+          <legend>Category</legend>
 
-        <label class="tag-checkbox">
-          <input required type="radio" name="category" value="important" />
-          <span>Important</span>
-        </label>
+          <div class="category-options">
+            <label class="tag-checkbox">
+              <input required type="radio" name="category" value="emergency" />
+              <span>Emergency</span>
+            </label>
 
-        <label class="tag-checkbox">
-          <input required type="radio" name="category" value="urgent" />
-          <span>Urgent</span>
-        </label>
+            <label class="tag-checkbox">
+              <input required type="radio" name="category" value="important" />
+              <span>Important</span>
+            </label>
 
-        <label class="tag-checkbox">
-          <input required type="radio" name="category" value="no-rush" />
-          <span>No Rush</span>
-        </label>
+            <label class="tag-checkbox">
+              <input required type="radio" name="category" value="urgent" />
+              <span>Urgent</span>
+            </label>
 
-        <button class="submit-btn">Create Note</button>
+            <label class="tag-checkbox">
+              <input required type="radio" name="category" value="no-rush" />
+              <span>No Rush</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="submit-btn">Create Note</button>
       </form>
-      <button class="closeForm">close</button>
+
+      <button type="button" class="closeForm">Close</button>
     </div>
+
     <div class="note-container">
       <div class="left-icons">
-        <button id="add-note"><i class="ri-add-line"></i></button>
-        <button id="upBtn"><i class="ri-arrow-up-line"></i></button>
-        <button id="downBtn"><i class="ri-arrow-down-line"></i></button>
+        <button type="button" id="add-note" aria-label="Add note">
+          <i class="ri-add-line"></i>
+        </button>
+
+        <button type="button" id="upBtn" aria-label="Previous card">
+          <i class="ri-arrow-up-line"></i>
+        </button>
+
+        <button type="button" id="downBtn" aria-label="Next card">
+          <i class="ri-arrow-down-line"></i>
+        </button>
       </div>
 
-      <div class="stack"></div>
+      <div class="stack">
+        <article class="card">
+          <div class="avatar avatar-placeholder" aria-label="Profile image">
+            JD
+          </div>
+          <h2>Jane Doe</h2>
+
+          <div class="info">
+            <span>New York</span>
+            <span>Important</span>
+          </div>
+
+          <p class="purpose">Schedule a quick appointment call</p>
+
+          <div class="buttons">
+            <button type="button" class="call">Call</button>
+            <button type="button" class="msg">Message</button>
+          </div>
+        </article>
+      </div>
 
       <div class="right-colors">
         <span class="dot black"></span>

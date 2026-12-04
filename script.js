@@ -27,7 +27,8 @@ function saveToLocalStorage(obj) {
     JSON.stringify(oldTasks)
     localStorage.setItem("tasks", JSON.stringify(oldTasks))
   } else {
-    let oldTasks = JSON.parse(localStorage.getItem("tasks"))
+    let oldTasks = localStorage.getItem("tasks")
+    oldTasks = JSON.parse(oldTasks)
     oldTasks.push(obj)
     localStorage.setItem("tasks", JSON.stringify(oldTasks))
   }
@@ -97,7 +98,7 @@ form.addEventListener("submit", (evt) => {
 function showCards() {
   //   stack.innerHTML = ""
 
-  let allTasks = JSON.parse(localStorage.getItem("tasks"))
+  let allTasks = JSON.parse(localStorage.getItem("tasks") || "[]")
 
   allTasks.forEach((task) => {
     // Create card container

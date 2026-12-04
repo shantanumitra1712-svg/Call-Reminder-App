@@ -14,22 +14,25 @@
   <body>
     <div class="form-container">
       <h2>New Call</h2>
+
       <form>
         <label>Image URL</label>
         <input
+          name="image"
           required
           type="text"
           placeholder="https://example.com/photo.jpg"
         />
 
         <label>Full Name</label>
-        <input required type="text" placeholder="Enter full name" />
+        <input name="name" required type="text" placeholder="Enter full name" />
 
         <label>Home Town</label>
-        <input required type="text" placeholder="Enter home town" />
+        <input name="town" required type="text" placeholder="Enter home town" />
 
         <label>Purpose</label>
         <input
+          name="purpose"
           required
           type="text"
           placeholder="e.g., Quick appointment note"
@@ -58,8 +61,10 @@
 
         <button class="submit-btn">Create Note</button>
       </form>
-      <button class="closeForm" type="button">Close</button>
+
+      <button class="closeForm">close</button>
     </div>
+
     <div class="note-container">
       <div class="left-icons">
         <button id="add-note"><i class="ri-add-line"></i></button>
@@ -67,20 +72,7 @@
         <button id="downBtn"><i class="ri-arrow-down-line"></i></button>
       </div>
 
-      <div class="stack">
-        <article class="card">
-          <div class="avatar" aria-hidden="true">FU</div>
-          <h2>Fatima Uma</h2>
-          <div class="info"><span>Home town</span><span>Singapore</span></div>
-          <div class="info"><span>Bookings</span><span>3 times</span></div>
-          <div class="buttons">
-            <button class="call" type="button">
-              <i class="ri-phone-line"></i> Call
-            </button>
-            <button class="msg" type="button">Message</button>
-          </div>
-        </article>
-      </div>
+      <div class="stack"></div>
 
       <div class="right-colors">
         <span class="dot black"></span>
@@ -89,5 +81,7 @@
         <span class="dot teal"></span>
       </div>
     </div>
+
+    <script src="script.js"></script>
   </body>
 </html>

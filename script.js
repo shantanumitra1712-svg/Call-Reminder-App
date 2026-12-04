@@ -13,14 +13,25 @@ let fullNameInput = form.querySelector('[name="name"]')
 let homeTownInput = form.querySelector('[name="town"]')
 let purposeInput = form.querySelector('[name="purpose"]')
 let categoryInputs = form.querySelectorAll('input[name="category"]')
-// let textInputs = [imageUrlInput, fullNameInput, homeTownInput, purposeInput]
+const submitBtn = document.querySelector(".submit-btn")
 
-// textInputs.forEach((input) => {
-//   input.addEventListener("input", () => input.setCustomValidity(""))
-// })
-// categoryInputs.forEach((input) => {
-//   input.addEventListener("change", () => input.setCustomValidity(""))
-// })
+const stack = document.querySelector(".stack")
+const upBtn = document.querySelector("#upBtn")
+const downBtn = document.querySelector("#downBtn")
+
+function saveToLocalStorage(obj) {
+  // puraane localStorage data nikalo
+  if (localStorage.getItem("tasks") === null) {
+    let oldTasks = []
+    oldTasks.push(obj)
+    JSON.stringify(oldTasks)
+    localStorage.setItem("tasks", JSON.stringify(oldTasks))
+  } else {
+    let oldTasks = JSON.parse(localStorage.getItem("tasks"))
+    oldTasks.push(obj)
+    localStorage.setItem("tasks", JSON.stringify(oldTasks))
+  }
+}
 
 addNote.addEventListener("click", () => {
   formContainer.style.display = "initial"
@@ -37,28 +48,13 @@ form.addEventListener("submit", (evt) => {
   const homeTown = homeTownInput.value.trim()
   const purpose = purposeInput.value.trim()
 
-  //   let emptyInput = textInputs.find((input) => input.value.trim() === "")
-  //   if (emptyInput) {
-  //     emptyInput.setCustomValidity("Please fill out this field.")
-  //     emptyInput.reportValidity()
-  //     return
-  //   }
-
-  //   try {
-  //     let imageUrl = new URL(imageUrlInput.value.trim())
-  //     if (imageUrl.protocol !== "http:" && imageUrl.protocol !== "https:") {
-  //       throw new Error("Unsupported image URL protocol")
-  //     }
-  //   } catch {
-  //     imageUrlInput.setCustomValidity("Please enter a valid image URL.")
-  //     imageUrlInput.reportValidity()
-  //     return
-  //   }
-
-  //   if (!Array.from(categoryInputs).some((input) => input.checked)) {
-  //     categoryInputs[0].setCustomValidity("Please select a category.")
-  //     categoryInputs[0].reportValidity()
-  //   }
+  let selected = false
+  categoryInputs.forEach((catg) => {
+    // console.dir(catg)
+    if (catg.checked) {
+      selected = catg.value
+    }
+  })
 
   if (imageUrl === "") {
     alert("Please enter an Image URL.")
@@ -77,5 +73,103 @@ form.addEventListener("submit", (evt) => {
 
   if (purpose === "") {
     alert("Please enter the Purpose.")
+    return
   }
+
+  if (!selected) {
+    alert("Please select a category")
+    return
+  }
+
+  saveToLocalStorage({
+    imageUrl,
+    fullName,
+    purpose,
+    homeTown,
+    selected,
+  })
+
+  showCards()
+  form.reset()
+  formContainer.style.display = "none"
 })
+
+function showCards() {
+  //   stack.innerHTML = ""
+
+  let allTasks = JSON.parse(localStorage.getItem("tasks"))
+
+  allTasks.forEach((task) => {
+    // Create card container
+    const card = document.createElement("div")
+    card.classList.add("card")
+
+    // Avatar image
+    const avatar = document.createElement("img")
+    avatar.src = task.imageUrl
+    avatar.alt = "profile"
+    avatar.classList.add("avatar")
+    card.appendChild(avatar)
+
+    // Name
+    const name = document.createElement("h2")
+    name.textContent = task.fullName
+    card.appendChild(name)
+
+    // Info: Home town
+    const hometownInfo = document.createElement("div")
+    hometownInfo.classList.add("info")
+
+    const hometownLabel = document.createElement("span")
+    hometownLabel.textContent = "Home town"
+    const hometownValue = document.createElement("span")
+    hometownValue.textContent = task.homeTown
+
+    hometownInfo.appendChild(hometownLabel)
+    hometownInfo.appendChild(hometownValue)
+    card.appendChild(hometownInfo)
+
+    // Info: Bookings
+    const bookingsInfo = document.createElement("div")
+    bookingsInfo.classList.add("info")
+
+    const bookingsLabel = document.createElement("span")
+    bookingsLabel.textContent = "Purpose"
+    const bookingsValue = document.createElement("span")
+    bookingsValue.textContent = task.purpose
+
+    bookingsInfo.appendChild(bookingsLabel)
+    bookingsInfo.appendChild(bookingsValue)
+    card.appendChild(bookingsInfo)
+
+    // Buttons container
+    const buttonsDiv = document.createElement("div")
+    buttonsDiv.classList.add("buttons")
+
+    // Call button
+    const callBtn = document.createElement("button")
+    callBtn.classList.add("call")
+    callBtn.innerHTML = '<i class="ri-phone-line"></i> Call'
+
+    // Message button
+    const msgBtn = document.createElement("button")
+    msgBtn.classList.add("msg")
+    msgBtn.textContent = "Message"
+
+    // Append buttons
+    buttonsDiv.appendChild(callBtn)
+    buttonsDiv.appendChild(msgBtn)
+
+    // Append buttonsDiv to card
+    card.appendChild(buttonsDiv)
+
+    // Finally, add the card to the DOM (for example, inside a container)
+    document.querySelector(".stack").appendChild(card) // or any container of your choice
+  })
+}
+
+upBtn.addEventListener("click", () => {
+  console.dir(stack)
+})
+
+showCards()

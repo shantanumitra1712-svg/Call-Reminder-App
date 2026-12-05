@@ -90,13 +90,13 @@ form.addEventListener("submit", (evt) => {
     selected,
   })
 
-  showCards()
   form.reset()
   formContainer.style.display = "none"
+  showCards()
 })
 
 function showCards() {
-  //   stack.innerHTML = ""
+  stack.innerHTML = ""
 
   let allTasks = JSON.parse(localStorage.getItem("tasks") || "[]")
 
@@ -172,11 +172,17 @@ function showCards() {
 function updateStack() {
   const cards = document.querySelectorAll(".stack .card")
 
-  cards.forEach((card, index) => {
-    card.style.zIndex = 3 - index
-    card.style.transform = `translateY(${index * 10}px) scale(${1 - index * 0.02})`
-    card.style.opacity = `${1 - index * 0.02}`
-  })
+  // cards.forEach((card, index) => {
+  //   card.style.zIndex = 3 - index
+  //   card.style.transform = `translateY(${index * 10}px) scale(${1 - index * 0.02})`
+  //   card.style.opacity = `${1 - index * 0.02}`
+  // })
+
+  for (let i = 0; i < 3; i++) {
+    card.style.zIndex = 3 - i
+    card.style.transform = `translateY(${i * 10}px) scale(${1 - i * 0.02})`
+    card.style.opacity = `${1 - i * 0.02}`
+  }
 }
 
 upBtn.addEventListener("click", () => {

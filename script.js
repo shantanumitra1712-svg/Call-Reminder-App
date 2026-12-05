@@ -169,8 +169,32 @@ function showCards() {
   })
 }
 
+function updateStack() {
+  const cards = document.querySelectorAll(".stack .card")
+
+  cards.forEach((card, index) => {
+    card.style.zIndex = 3 - index
+    card.style.transform = `translateY(${index * 10}px) scale(${1 - index * 0.02})`
+    card.style.opacity = `${1 - index * 0.02}`
+  })
+}
+
 upBtn.addEventListener("click", () => {
-  console.dir(stack)
+  let lastChild = stack.lastElementChild
+  if (lastChild) {
+    stack.insertBefore(lastChild, stack.firstElementChild)
+    // update
+    updateStack()
+  }
+})
+
+downBtn.addEventListener("click", () => {
+  const firstChild = stack.firstElementChild
+  if (firstChild) {
+    stack.appendChild(firstChild)
+    // update
+    updateStack()
+  }
 })
 
 showCards()
